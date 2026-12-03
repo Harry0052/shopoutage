@@ -40,3 +40,5 @@ jobs:
           name: baseline-report
           path: ${{ runner.temp }}/baseline
           if-no-files-found: error
+
+# probe: can this session push workflow changes?
