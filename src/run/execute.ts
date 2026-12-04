@@ -2,14 +2,11 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { parse, resolve } from "node:path";
 import { observeOdoo } from "../adapters/odoo.js";
-import { ReferencePos, applyConnectivity } from "../adapters/reference.js";
 import { FixtureError } from "../contracts/errors.js";
 import { formatOrderJsonl } from "../contracts/orders.js";
 import type { DrillReport } from "../contracts/report.js";
 import { parseScenarioBytes } from "../contracts/scenario.js";
-import { ledgerKey } from "../core/ledger.js";
-import { reconcile } from "../core/reconcile.js";
-import { observeUntilStable } from "../core/stability.js";
+import { runReferenceDrill } from "./drill.js";
 import { renderHtml, renderText } from "../report/render.js";
 import { openDrillFile } from "../store/sqlite.js";
 
@@ -98,18 +95,7 @@ export function runFixtureBytes(bytes: Buffer, fixturePath: string, outDir: stri
       observed.report
     );
   }
-  const pos = new ReferencePos();
-  pos.reset(scenario);
-  applyConnectivity(pos, scenario);
-  const observed = observeUntilStable({
-    poll: () => pos.poll(),
-    same: (left, right) => ledgerKey(left) === ledgerKey(right),
-    advance: () => undefined,
-    deadlineMs: scenario.recoveryDeadlineMs,
-    stabilityWindowMs: scenario.stabilityWindowMs,
-    stepMs: 100
-  });
-  const report = reconcile(scenario, observed);
+  const { report, virtualElapsedMs } = runReferenceDrill(scenario);
   return writeArtifacts(
     outDir,
     scenario.scenarioId,
@@ -118,7 +104,7 @@ export function runFixtureBytes(bytes: Buffer, fixturePath: string, outDir: stri
     scenario.timeOrigin,
     scenario.adapter.name,
     scenario.adapter.version,
-    observed.elapsedMs,
+    virtualElapsedMs,
     report
   );
 }

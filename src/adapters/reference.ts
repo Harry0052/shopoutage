@@ -53,7 +53,8 @@ export class ReferencePos {
       amountCents: unit * intent.quantity,
       status: "committed"
     });
-    if (scenario.injection !== "missing-stock") {
+    const dropStock = scenario.injection === "missing-stock" && (scenario.injectionTarget === undefined || scenario.injectionTarget === intentId);
+    if (!dropStock) {
       const current = this.onHand.get(intent.sku);
       if (current === undefined) {
         throw new Error(`SKU ${intent.sku} has no stock.`);
@@ -104,6 +105,9 @@ export function applyConnectivity(pos: ReferencePos, scenario: Scenario): void {
 
   const commitEach = (duplicate: boolean): void => {
     for (const intent of scenario.intents) {
+      if (duplicate && scenario.injectionTarget !== undefined && scenario.injectionTarget !== intent.intentId) {
+        continue;
+      }
       pos.commit(intent.intentId, { duplicate });
     }
   };

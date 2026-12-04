@@ -30,3 +30,4 @@ export type { LedgerSnapshot, PosAdapter } from "./adapters/types.js";
 export { renderHtml, renderText } from "./report/render.js";
 export { runFixtureBytes, runFixtureFile, exitCodeForState } from "./run/execute.js";
 export { openMemoryDrillState, openDrillFile } from "./store/sqlite.js";
+export { runReferenceDrill } from "./run/drill.js";

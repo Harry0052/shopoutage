@@ -48,6 +48,8 @@ export interface Scenario {
   intents: SaleIntent[];
   connectivity: ConnectivityEvent[];
   injection: (typeof INJECTIONS)[number];
+  /** Optional intent id the injected fault applies to. Absent means every intent. */
+  injectionTarget?: string;
   adapter: AdapterConfig;
 }
 
@@ -63,6 +65,7 @@ const SCENARIO_KEYS = [
   "intents",
   "connectivity",
   "injection",
+  "injectionTarget",
   "adapter"
 ] as const;
 
@@ -369,6 +372,14 @@ export function parseScenario(value: unknown): Scenario {
     );
   }
 
+  let injectionTarget: string | undefined;
+  if (value.injectionTarget !== undefined) {
+    injectionTarget = requireString(value, "injectionTarget", "injectionTarget");
+    if (!seenIntents.has(injectionTarget)) {
+      throw new FixtureError("schema", "injectionTarget", `injectionTarget ${injectionTarget} is not an intent id of this scenario.`);
+    }
+  }
+
   if (!isRecord(value.adapter)) {
     throw new FixtureError("schema", "adapter", "adapter must be an object.");
   }
@@ -411,6 +422,7 @@ export function parseScenario(value: unknown): Scenario {
     intents,
     connectivity,
     injection: injection as Scenario["injection"],
+    ...(injectionTarget === undefined ? {} : { injectionTarget }),
     adapter
   };
 }

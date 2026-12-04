@@ -1,0 +1,292 @@
+{
+ "source": {
+  "dataset": "Online Retail II (UCI 502)",
+  "license": "CC BY 4.0",
+  "doi": "10.24432/C5CG6D",
+  "csvSha256": "32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9"
+ },
+ "invoices": [
+  {
+   "id": "536366",
+   "date": "2010-12-01 08:28",
+   "lines": [
+    [
+     "22633",
+     "HAND WARMER UNION JACK",
+     12,
+     "1.85"
+    ],
+    [
+     "22632",
+     "HAND WARMER RED POLKA DOT",
+     12,
+     "1.85"
+    ]
+   ]
+  },
+  {
+   "id": "536368",
+   "date": "2010-12-01 08:34",
+   "lines": [
+    [
+     "22960",
+     "JAM MAKING SET WITH JARS",
+     12,
+     "4.25"
+    ],
+    [
+     "22913",
+     "RED COAT RACK PARIS FASHION",
+     6,
+     "4.95"
+    ],
+    [
+     "22912",
+     "YELLOW COAT RACK PARIS FASHION",
+     6,
+     "4.95"
+    ],
+    [
+     "22914",
+     "BLUE COAT RACK PARIS FASHION",
+     6,
+     "4.95"
+    ]
+   ]
+  },
+  {
+   "id": "536372",
+   "date": "2010-12-01 09:01",
+   "lines": [
+    [
+     "22632",
+     "HAND WARMER RED POLKA DOT",
+     12,
+     "1.85"
+    ],
+    [
+     "22633",
+     "HAND WARMER UNION JACK",
+     12,
+     "1.85"
+    ]
+   ]
+  },
+  {
+   "id": "536376",
+   "date": "2010-12-01 09:32",
+   "lines": [
+    [
+     "22114",
+     "HOT WATER BOTTLE TEA AND SYMPATHY",
+     96,
+     "3.45"
+    ],
+    [
+     "21733",
+     "RED HANGING HEART T-LIGHT HOLDER",
+     128,
+     "2.55"
+    ]
+   ]
+  },
+  {
+   "id": "536377",
+   "date": "2010-12-01 09:34",
+   "lines": [
+    [
+     "22632",
+     "HAND WARMER RED POLKA DOT",
+     12,
+     "1.85"
+    ],
+    [
+     "22633",
+     "HAND WARMER UNION JACK",
+     12,
+     "1.85"
+    ]
+   ]
+  },
+  {
+   "id": "536386",
+   "date": "2010-12-01 09:57",
+   "lines": [
+    [
+     "84880",
+     "WHITE WIRE EGG HOLDER",
+     72,
+     "4.95"
+    ],
+    [
+     "85099C",
+     "JUMBO  BAG BAROQUE BLACK WHITE",
+     200,
+     "1.65"
+    ],
+    [
+     "85099B",
+     "JUMBO BAG RED RETROSPOT",
+     200,
+     "1.65"
+    ]
+   ]
+  },
+  {
+   "id": "536387",
+   "date": "2010-12-01 09:58",
+   "lines": [
+    [
+     "79321",
+     "CHILLI LIGHTS",
+     384,
+     "3.82"
+    ],
+    [
+     "22780",
+     "LIGHT GARLAND BUTTERFILES PINK",
+     384,
+     "3.37"
+    ],
+    [
+     "22779",
+     "WOODEN OWLS LIGHT GARLAND",
+     384,
+     "3.37"
+    ],
+    [
+     "22466",
+     "FAIRY TALE COTTAGE NIGHTLIGHT",
+     864,
+     "1.45"
+    ],
+    [
+     "21731",
+     "RED TOADSTOOL LED NIGHT LIGHT",
+     864,
+     "1.25"
+    ]
+   ]
+  },
+  {
+   "id": "536397",
+   "date": "2010-12-01 10:51",
+   "lines": [
+    [
+     "35004B",
+     "SET OF 3 BLACK FLYING DUCKS",
+     24,
+     "4.65"
+    ],
+    [
+     "35004C",
+     "SET OF 3 COLOURED  FLYING DUCKS",
+     96,
+     "4.65"
+    ]
+   ]
+  },
+  {
+   "id": "536399",
+   "date": "2010-12-01 10:52",
+   "lines": [
+    [
+     "22632",
+     "HAND WARMER RED POLKA DOT",
+     12,
+     "1.85"
+    ],
+    [
+     "22633",
+     "HAND WARMER UNION JACK",
+     12,
+     "1.85"
+    ]
+   ]
+  },
+  {
+   "id": "536402",
+   "date": "2010-12-01 11:22",
+   "lines": [
+    [
+     "22086",
+     "PAPER CHAIN KIT 50'S CHRISTMAS",
+     80,
+     "2.55"
+    ],
+    [
+     "22910",
+     "PAPER CHAIN KIT VINTAGE CHRISTMAS",
+     80,
+     "2.55"
+    ],
+    [
+     "22837",
+     "HOT WATER BOTTLE BABUSHKA",
+     72,
+     "4.25"
+    ]
+   ]
+  },
+  {
+   "id": "536407",
+   "date": "2010-12-01 11:34",
+   "lines": [
+    [
+     "22632",
+     "HAND WARMER RED POLKA DOT",
+     12,
+     "1.85"
+    ],
+    [
+     "22633",
+     "HAND WARMER UNION JACK",
+     12,
+     "1.85"
+    ]
+   ]
+  },
+  {
+   "id": "536416",
+   "date": "2010-12-01 11:58",
+   "lines": [
+    [
+     "21494",
+     "ROTATING LEAVES T-LIGHT HOLDER",
+     24,
+     "1.25"
+    ],
+    [
+     "21915",
+     "RED  HARMONICA IN BOX",
+     144,
+     "1.25"
+    ],
+    [
+     "22938",
+     "CUPCAKE LACE PAPER SET 6",
+     24,
+     "1.95"
+    ],
+    [
+     "22768",
+     "FAMILY PHOTO FRAME CORNICE",
+     8,
+     "9.95"
+    ],
+    [
+     "22767",
+     "TRIPLE PHOTO FRAME CORNICE",
+     8,
+     "9.95"
+    ],
+    [
+     "82494L",
+     "WOODEN FRAME ANTIQUE WHITE",
+     12,
+     "2.95"
+    ]
+   ]
+  }
+ ]
+}

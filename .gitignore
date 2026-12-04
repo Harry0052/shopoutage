@@ -6,3 +6,9 @@ coverage/
 fixtures/out/
 *.sqlite
 *.sqlite-journal
+data/raw/
+demo/dist/
+demo/node_modules/
+demo/public/data/
+playwright-report/
+test-results/
