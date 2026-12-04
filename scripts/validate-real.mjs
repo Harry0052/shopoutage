@@ -1,8 +1,8 @@
 // Run the real engine over every eligible real invoice and score it against ground truth.
 // Needs `npm run build` and data/raw/online_retail_II.csv. Writes docs/validation-results.json.
 import { readFileSync, writeFileSync } from "node:fs";
-import { parseScenario, runReferenceDrill } from "../dist/index.js";
-import { invoiceScenario, loadInvoices, parseCsvLine } from "./lib/retail.mjs";
+import { invoiceScenario, parseScenario, runReferenceDrill } from "../dist/index.js";
+import { loadInvoices, parseCsvLine } from "./lib/retail.mjs";
 
 const CSV = "data/raw/online_retail_II.csv";
 const { invoices, stats } = loadInvoices(CSV);

@@ -25,3 +25,5 @@ export { Outbox, IdempotentReceiver } from "./queue/outbox.js";
 export type { EnqueueResult, DeadLetter } from "./queue/outbox.js";
 export { Telemetry, runIdFor } from "./obs/observability.js";
 export { MIGRATIONS, persistReport } from "./store/sqlite.js";
+export { invoiceScenario, invoiceTotalCents } from "./run/invoice.js";
+export type { Invoice, InvoiceDrillOptions } from "./run/invoice.js";

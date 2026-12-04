@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   Telemetry,
+  invoiceScenario,
+  invoiceTotalCents,
   openMemoryDrillState,
   parseScenario,
   persistReport,
@@ -10,7 +12,7 @@ import {
   runReferenceDrill,
   MIGRATIONS
 } from "../src/index.ts";
-import { invoiceScenario, invoiceTotalCents } from "../scripts/lib/retail.mjs";
+import type { InvoiceDrillOptions } from "../src/index.ts";
 
 // Fixture derived from real Online Retail II invoices (see docs/data-sources.md).
 const raw = readFileSync(new URL("../fixtures/real/sample-invoices.json", import.meta.url));
@@ -22,7 +24,7 @@ const invoices = data.invoices.map((i) => ({
   date: i.date,
   lines: i.lines.map(([sku, desc, qty, price]) => ({ sku, desc, qty, price }))
 }));
-const run = (inv: (typeof invoices)[number], opts: Record<string, unknown> = {}) =>
+const run = (inv: (typeof invoices)[number], opts: InvoiceDrillOptions = {}) =>
   runReferenceDrill(parseScenario(invoiceScenario(inv, opts))).report;
 
 describe("real invoice fixture", () => {
@@ -84,8 +86,10 @@ describe("real invoice fixture", () => {
   });
 
   it("rejects an injection target that is not an intent of the scenario", () => {
-    const sc = invoiceScenario(invoices[0]!, { injection: "duplicate-replay", target: 0 });
-    sc.injectionTarget = "no-such-intent";
+    const sc = {
+      ...invoiceScenario(invoices[0]!, { injection: "duplicate-replay", target: 0 }),
+      injectionTarget: "no-such-intent"
+    };
     expect(() => parseScenario(sc)).toThrow(/injectionTarget/);
   });
 });
