@@ -36,7 +36,7 @@
     "notices": "node scripts/gen-notices.mjs"
   },
   "devDependencies": {
-    "@types/node": "22.19.0",
+    "@types/node": "26.6.11",
     "@vitest/coverage-v8": "3.2.4",
     "eslint": "9.39.5",
     "playwright": "1.63.0",
