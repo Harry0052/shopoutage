@@ -177,10 +177,18 @@ export function parseReport(value: unknown): DrillReport {
     }
     const kind = requireString(row, "kind", `discrepancies.orders[${index}].kind`);
     if (kind !== "duplicate" && kind !== "missing-order" && kind !== "amount") {
-      throw new FixtureError("unsupported_value", `discrepancies.orders[${index}].kind`, "Unsupported order discrepancy kind.");
+      throw new FixtureError(
+        "unsupported_value",
+        `discrepancies.orders[${index}].kind`,
+        "Unsupported order discrepancy kind."
+      );
     }
     if (!Array.isArray(row.sourceRowIds) || row.sourceRowIds.some((item) => typeof item !== "string")) {
-      throw new FixtureError("schema", `discrepancies.orders[${index}].sourceRowIds`, "sourceRowIds must be a string array.");
+      throw new FixtureError(
+        "schema",
+        `discrepancies.orders[${index}].sourceRowIds`,
+        "sourceRowIds must be a string array."
+      );
     }
     orderDiscrepancies.push({
       intentId: requireString(row, "intentId", `discrepancies.orders[${index}].intentId`),
@@ -197,14 +205,26 @@ export function parseReport(value: unknown): DrillReport {
     }
     const kind = requireString(row, "kind", `discrepancies.stock[${index}].kind`);
     if (kind !== "excess-decrement" && kind !== "missing-decrement") {
-      throw new FixtureError("unsupported_value", `discrepancies.stock[${index}].kind`, "Unsupported stock discrepancy kind.");
+      throw new FixtureError(
+        "unsupported_value",
+        `discrepancies.stock[${index}].kind`,
+        "Unsupported stock discrepancy kind."
+      );
     }
     const units = requireInt(row, "units", `discrepancies.stock[${index}].units`);
     if (units < 1 || units > LIMITS.maxQuantity) {
-      throw new FixtureError("bounds", `discrepancies.stock[${index}].units`, "units must be a positive integer within the quantity bound.");
+      throw new FixtureError(
+        "bounds",
+        `discrepancies.stock[${index}].units`,
+        "units must be a positive integer within the quantity bound."
+      );
     }
     if (!Array.isArray(row.sourceRowIds) || row.sourceRowIds.some((item) => typeof item !== "string")) {
-      throw new FixtureError("schema", `discrepancies.stock[${index}].sourceRowIds`, "sourceRowIds must be a string array.");
+      throw new FixtureError(
+        "schema",
+        `discrepancies.stock[${index}].sourceRowIds`,
+        "sourceRowIds must be a string array."
+      );
     }
     stockDiscrepancies.push({
       intentId: requireString(row, "intentId", `discrepancies.stock[${index}].intentId`),

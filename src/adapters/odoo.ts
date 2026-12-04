@@ -14,7 +14,8 @@ export function observeOdoo(scenario: Scenario): { report: DrillReport; detail: 
   const docker = spawnSync("docker", ["version"], { encoding: "utf8" });
   const detail = docker.error
     ? docker.error.message
-    : (docker.stderr || docker.stdout || "docker version failed").split("\n")[0]?.slice(0, 240) ?? "docker version failed";
+    : ((docker.stderr || docker.stdout || "docker version failed").split("\n")[0]?.slice(0, 240) ??
+      "docker version failed");
   const started = docker.status === 0;
   const reason = started
     ? `Docker responded, but this run did not launch ${ODOO_IMAGE} because the browser smoke is opt-in and was not selected. No duplicate was assumed.`

@@ -53,7 +53,9 @@ export class ReferencePos {
       amountCents: unit * intent.quantity,
       status: "committed"
     });
-    const dropStock = scenario.injection === "missing-stock" && (scenario.injectionTarget === undefined || scenario.injectionTarget === intentId);
+    const dropStock =
+      scenario.injection === "missing-stock" &&
+      (scenario.injectionTarget === undefined || scenario.injectionTarget === intentId);
     if (!dropStock) {
       const current = this.onHand.get(intent.sku);
       if (current === undefined) {

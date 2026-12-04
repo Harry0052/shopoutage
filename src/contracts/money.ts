@@ -17,11 +17,7 @@ export function decimalToMinorUnits(value: string, field: string): number {
   const [whole, frac = ""] = value.split(".");
   const minor = Number(whole) * LIMITS.minorUnitScale + Number(frac.padEnd(2, "0"));
   if (!Number.isSafeInteger(minor) || minor > LIMITS.maxUnitPriceCents) {
-    throw new FixtureError(
-      "bounds",
-      field,
-      `${field} exceeds ${LIMITS.maxUnitPriceCents} minor units.`
-    );
+    throw new FixtureError("bounds", field, `${field} exceeds ${LIMITS.maxUnitPriceCents} minor units.`);
   }
   return minor;
 }

@@ -120,7 +120,9 @@ function runOdooSmoke(fixturePath: string, outDir: string): number {
   try {
     const report = JSON.parse(readFileSync(resolve(outDir, "report.json"), "utf8")) as DrillReport;
     const findings = report.discrepancies.orders.length + report.discrepancies.stock.length;
-    process.stdout.write(`report ${resolve(outDir, "report.json")}\nstate ${report.state}\ndiscrepancies ${findings}\n`);
+    process.stdout.write(
+      `report ${resolve(outDir, "report.json")}\nstate ${report.state}\ndiscrepancies ${findings}\n`
+    );
     return child.status === 0 ? exitCodeForState(report.state) : (child.status ?? 4);
   } catch {
     return child.status ?? 4;

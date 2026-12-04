@@ -128,8 +128,14 @@ export function reconcile(scenario: Scenario, observation: Observation<BusinessL
   const failed = orderDiscrepancies.length > 0 || stockDiscrepancies.length > 0;
   const state = !observation.stable ? "inconclusive" : failed ? "fail" : inconclusive ? "inconclusive" : "pass";
 
-  orderDiscrepancies.sort((left, right) => byText(left.intentId, right.intentId) || byText(left.sku, right.sku) || byText(left.kind, right.kind));
-  stockDiscrepancies.sort((left, right) => byText(left.intentId, right.intentId) || byText(left.sku, right.sku) || byText(left.kind, right.kind));
+  orderDiscrepancies.sort(
+    (left, right) =>
+      byText(left.intentId, right.intentId) || byText(left.sku, right.sku) || byText(left.kind, right.kind)
+  );
+  stockDiscrepancies.sort(
+    (left, right) =>
+      byText(left.intentId, right.intentId) || byText(left.sku, right.sku) || byText(left.kind, right.kind)
+  );
 
   return {
     schemaVersion: "1.0.0",

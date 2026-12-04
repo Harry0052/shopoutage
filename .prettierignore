@@ -1,0 +1,9 @@
+dist/
+demo/dist/
+demo/public/data/
+node_modules/
+coverage/
+data/
+package-lock.json
+fixtures/
+docs/evidence/

@@ -209,7 +209,11 @@ export function parseScenario(value: unknown): Scenario {
   }
 
   const stabilityWindowMs = requireInt(value, "stabilityWindowMs", "stabilityWindowMs");
-  if (stabilityWindowMs < 0 || stabilityWindowMs > LIMITS.maxStabilityWindowMs || stabilityWindowMs > recoveryDeadlineMs) {
+  if (
+    stabilityWindowMs < 0 ||
+    stabilityWindowMs > LIMITS.maxStabilityWindowMs ||
+    stabilityWindowMs > recoveryDeadlineMs
+  ) {
     throw new FixtureError(
       "bounds",
       "stabilityWindowMs",
@@ -239,11 +243,7 @@ export function parseScenario(value: unknown): Scenario {
     throw new FixtureError("schema", "seededSkus", "seededSkus must be an array.");
   }
   if (value.seededSkus.length < 1 || value.seededSkus.length > LIMITS.maxSkus) {
-    throw new FixtureError(
-      "bounds",
-      "seededSkus",
-      `seededSkus must contain 1 to ${LIMITS.maxSkus} entries.`
-    );
+    throw new FixtureError("bounds", "seededSkus", `seededSkus must contain 1 to ${LIMITS.maxSkus} entries.`);
   }
 
   const seededSkus: SeededSku[] = [];
@@ -320,11 +320,7 @@ export function parseScenario(value: unknown): Scenario {
     throw new FixtureError("schema", "connectivity", "connectivity must be an array.");
   }
   if (value.connectivity.length < 1 || value.connectivity.length > LIMITS.maxEvents) {
-    throw new FixtureError(
-      "bounds",
-      "connectivity",
-      `connectivity must contain 1 to ${LIMITS.maxEvents} events.`
-    );
+    throw new FixtureError("bounds", "connectivity", `connectivity must contain 1 to ${LIMITS.maxEvents} events.`);
   }
 
   const connectivity: ConnectivityEvent[] = [];
@@ -345,11 +341,7 @@ export function parseScenario(value: unknown): Scenario {
       );
     }
     if (offsetMs <= previousOffset) {
-      throw new FixtureError(
-        "schema",
-        `${field}.offsetMs`,
-        `connectivity offsets must be strictly increasing.`
-      );
+      throw new FixtureError("schema", `${field}.offsetMs`, `connectivity offsets must be strictly increasing.`);
     }
     previousOffset = offsetMs;
     const event = requireString(raw, "event", `${field}.event`);
@@ -365,18 +357,18 @@ export function parseScenario(value: unknown): Scenario {
 
   const injection = requireString(value, "injection", "injection");
   if (!INJECTIONS.includes(injection as Scenario["injection"])) {
-    throw new FixtureError(
-      "unsupported_value",
-      "injection",
-      `injection must be one of ${INJECTIONS.join(", ")}.`
-    );
+    throw new FixtureError("unsupported_value", "injection", `injection must be one of ${INJECTIONS.join(", ")}.`);
   }
 
   let injectionTarget: string | undefined;
   if (value.injectionTarget !== undefined) {
     injectionTarget = requireString(value, "injectionTarget", "injectionTarget");
     if (!seenIntents.has(injectionTarget)) {
-      throw new FixtureError("schema", "injectionTarget", `injectionTarget ${injectionTarget} is not an intent id of this scenario.`);
+      throw new FixtureError(
+        "schema",
+        "injectionTarget",
+        `injectionTarget ${injectionTarget} is not an intent id of this scenario.`
+      );
     }
   }
 
@@ -439,11 +431,7 @@ export function parseScenarioBytes(bytes: Buffer, label = "fixture"): Scenario {
   try {
     parsed = JSON.parse(bytes.toString("utf8"));
   } catch {
-    throw new FixtureError(
-      "malformed",
-      "file",
-      `${label} is not valid JSON.`
-    );
+    throw new FixtureError("malformed", "file", `${label} is not valid JSON.`);
   }
   return parseScenario(parsed);
 }

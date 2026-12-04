@@ -37,9 +37,7 @@ describe("scenario validation", () => {
   });
 
   it("rejects an endpoint outside the synthetic drill before any mutation", () => {
-    expect(() => parseScenarioBytes(read("fixtures/scenarios/invalid-outside-network.json"))).toThrow(
-      FixtureError
-    );
+    expect(() => parseScenarioBytes(read("fixtures/scenarios/invalid-outside-network.json"))).toThrow(FixtureError);
     try {
       parseScenarioBytes(read("fixtures/scenarios/invalid-outside-network.json"));
     } catch (error) {

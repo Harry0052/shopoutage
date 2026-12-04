@@ -3,13 +3,7 @@ import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  FixtureError,
-  UNSTABLE_LIMITATION,
-  observeUntilStable,
-  openDrillFile,
-  runFixtureFile
-} from "../src/index.ts";
+import { FixtureError, UNSTABLE_LIMITATION, observeUntilStable, openDrillFile, runFixtureFile } from "../src/index.ts";
 
 const root = new URL("..", import.meta.url);
 
@@ -170,10 +164,14 @@ describe("public run command", () => {
   it("writes the baseline report and a failing duplicate report", () => {
     const healthy = outDir();
     const duplicate = outDir();
-    const pass = spawnSync(process.execPath, ["dist/cli.js", "run", "fixtures/scenarios/baseline.json", "--out", healthy], {
-      cwd: new URL("..", import.meta.url),
-      encoding: "utf8"
-    });
+    const pass = spawnSync(
+      process.execPath,
+      ["dist/cli.js", "run", "fixtures/scenarios/baseline.json", "--out", healthy],
+      {
+        cwd: new URL("..", import.meta.url),
+        encoding: "utf8"
+      }
+    );
     expect(pass.status).toBe(0);
     expect(pass.stdout).toContain("state pass");
     expect(pass.stdout).toContain("discrepancies 0");

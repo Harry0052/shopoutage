@@ -8,12 +8,16 @@ export function parseCsvLine(line) {
   for (let i = 0; i < line.length; i++) {
     const c = line[i];
     if (q) {
-      if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
-      else if (c === '"') q = false;
+      if (c === '"' && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (c === '"') q = false;
       else cur += c;
     } else if (c === '"') q = true;
-    else if (c === ",") { out.push(cur); cur = ""; }
-    else cur += c;
+    else if (c === ",") {
+      out.push(cur);
+      cur = "";
+    } else cur += c;
   }
   out.push(cur);
   return out;
@@ -36,24 +40,58 @@ export function loadInvoices(csvPath) {
     rows++;
     const [inv, sku, desc, qty, date, price] = parseCsvLine(lines[i].replace(/\r$/, ""));
     let e = byInvoice.get(inv);
-    if (!e) { e = { id: inv, date: date.slice(0, 16), rows: [] }; byInvoice.set(inv, e); }
+    if (!e) {
+      e = { id: inv, date: date.slice(0, 16), rows: [] };
+      byInvoice.set(inv, e);
+    }
     e.rows.push({ sku, desc: desc.trim(), qty, price });
   }
   const invoices = [];
-  const stats = { csvRows: rows, invoicesSeen: byInvoice.size, kept: 0, droppedCancelOrNonSale: 0, droppedNonProductOrPrice: 0, droppedSkuLimit: 0 };
+  const stats = {
+    csvRows: rows,
+    invoicesSeen: byInvoice.size,
+    kept: 0,
+    droppedCancelOrNonSale: 0,
+    droppedNonProductOrPrice: 0,
+    droppedSkuLimit: 0
+  };
   for (const e of byInvoice.values()) {
-    if (!/^\d+$/.test(e.id)) { stats.droppedCancelOrNonSale++; continue; }
+    if (!/^\d+$/.test(e.id)) {
+      stats.droppedCancelOrNonSale++;
+      continue;
+    }
     const merged = new Map();
     let ok = true;
     for (const r of e.rows) {
       const q = Number(r.qty);
-      if (!SKU.test(r.sku) || !Number.isInteger(q) || q < 1 || q > 1000 || !PRICE.test(r.price) || Number(r.price) <= 0) { ok = false; break; }
+      if (
+        !SKU.test(r.sku) ||
+        !Number.isInteger(q) ||
+        q < 1 ||
+        q > 1000 ||
+        !PRICE.test(r.price) ||
+        Number(r.price) <= 0
+      ) {
+        ok = false;
+        break;
+      }
       const m = merged.get(r.sku);
-      if (m) { if (m.price !== r.price) { ok = false; break; } m.qty += q; }
-      else merged.set(r.sku, { sku: r.sku, desc: r.desc, qty: q, price: Number(r.price).toFixed(2) });
+      if (m) {
+        if (m.price !== r.price) {
+          ok = false;
+          break;
+        }
+        m.qty += q;
+      } else merged.set(r.sku, { sku: r.sku, desc: r.desc, qty: q, price: Number(r.price).toFixed(2) });
     }
-    if (!ok) { stats.droppedNonProductOrPrice++; continue; }
-    if (merged.size < 1 || merged.size > 32 || [...merged.values()].some((l) => l.qty > 1000)) { stats.droppedSkuLimit++; continue; }
+    if (!ok) {
+      stats.droppedNonProductOrPrice++;
+      continue;
+    }
+    if (merged.size < 1 || merged.size > 32 || [...merged.values()].some((l) => l.qty > 1000)) {
+      stats.droppedSkuLimit++;
+      continue;
+    }
     invoices.push({ id: e.id, date: e.date, lines: [...merged.values()] });
     stats.kept++;
   }
@@ -64,8 +102,17 @@ export function loadInvoices(csvPath) {
 export function invoiceScenario(inv, { injection = "none", target, restart = false } = {}) {
   const intents = inv.lines.map((l, i) => ({ intentId: `i${inv.id}-${i + 1}`, sku: l.sku, quantity: l.qty }));
   const connectivity = restart
-    ? [{ offsetMs: 0, event: "submit" }, { offsetMs: 100, event: "restart" }, { offsetMs: 300, event: "disconnect" }, { offsetMs: 500, event: "reconnect" }]
-    : [{ offsetMs: 0, event: "submit" }, { offsetMs: 100, event: "disconnect" }, { offsetMs: 500, event: "reconnect" }];
+    ? [
+        { offsetMs: 0, event: "submit" },
+        { offsetMs: 100, event: "restart" },
+        { offsetMs: 300, event: "disconnect" },
+        { offsetMs: 500, event: "reconnect" }
+      ]
+    : [
+        { offsetMs: 0, event: "submit" },
+        { offsetMs: 100, event: "disconnect" },
+        { offsetMs: 500, event: "reconnect" }
+      ];
   const sc = {
     schemaVersion: "1.0.0",
     scenarioId: `inv-${inv.id}-${injection}${restart ? "-restart" : ""}`,

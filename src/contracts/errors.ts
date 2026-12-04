@@ -1,10 +1,4 @@
-export const ERROR_CATEGORIES = [
-  "malformed",
-  "schema",
-  "bounds",
-  "unsupported_value",
-  "boundary"
-] as const;
+export const ERROR_CATEGORIES = ["malformed", "schema", "bounds", "unsupported_value", "boundary"] as const;
 
 export type ErrorCategory = (typeof ERROR_CATEGORIES)[number];
 

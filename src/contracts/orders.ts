@@ -35,7 +35,11 @@ export function parseOrderRow(value: unknown, field: string): OrderRow {
     throw new FixtureError("schema", field, `${field} intentId, sourceRowId, and sku must be strings.`);
   }
   if (typeof quantity !== "number" || !Number.isInteger(quantity) || quantity < 1 || quantity > LIMITS.maxQuantity) {
-    throw new FixtureError("bounds", `${field}.quantity`, `${field}.quantity must be an integer from 1 to ${LIMITS.maxQuantity}.`);
+    throw new FixtureError(
+      "bounds",
+      `${field}.quantity`,
+      `${field}.quantity must be an integer from 1 to ${LIMITS.maxQuantity}.`
+    );
   }
   if (
     typeof amountCents !== "number" ||

@@ -26,12 +26,23 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsc -p tsconfig.json && vitest run",
-    "validate": "node dist/cli.js validate"
+    "validate": "node dist/cli.js validate",
+    "lint": "eslint . && prettier --check src tests scripts demo/src demo/e2e eslint.config.js",
+    "format": "prettier --write src tests scripts demo/src demo/e2e",
+    "test:coverage": "tsc -p tsconfig.json && vitest run --coverage",
+    "fetch-data": "node scripts/fetch_data.mjs",
+    "build-data": "node scripts/build-real-data.mjs",
+    "validate-real": "node scripts/validate-real.mjs",
+    "notices": "node scripts/gen-notices.mjs"
   },
   "devDependencies": {
     "@types/node": "22.19.0",
-    "playwright": "^1.56.1",
+    "@vitest/coverage-v8": "3.2.4",
+    "eslint": "9.39.5",
+    "playwright": "1.63.0",
+    "prettier": "3.10.2",
     "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
     "vitest": "3.2.4"
   }
 }

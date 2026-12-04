@@ -8,7 +8,8 @@ import type { DrillReport } from "../contracts/report.js";
 import { parseScenarioBytes } from "../contracts/scenario.js";
 import { runReferenceDrill } from "./drill.js";
 import { renderHtml, renderText } from "../report/render.js";
-import { openDrillFile } from "../store/sqlite.js";
+import { openDrillFile, persistReport } from "../store/sqlite.js";
+import { Telemetry, runIdFor } from "../obs/observability.js";
 
 export interface RunOutput {
   report: DrillReport;
@@ -62,6 +63,21 @@ function writeArtifacts(
     virtualClock: true,
     randomSeed: null
   };
+  const telemetry = new Telemetry(runIdFor(`${scenarioId}:${fixtureSha256}`));
+  telemetry.log("info", "drill.finished", {
+    scenarioId,
+    adapter: adapterName,
+    state: report.state,
+    virtualElapsedMs,
+    orderDiscrepancies: report.discrepancies.orders.length,
+    stockDiscrepancies: report.discrepancies.stock.length
+  });
+  telemetry.inc("shopoutage_runs_total");
+  telemetry.inc("shopoutage_orders_observed_total", report.orders.length);
+  telemetry.inc("shopoutage_order_discrepancies_total", report.discrepancies.orders.length);
+  telemetry.inc("shopoutage_stock_discrepancies_total", report.discrepancies.stock.length);
+  writeFileSync(`${resolved}/run.log.jsonl`, telemetry.jsonLines());
+  writeFileSync(`${resolved}/metrics.prom`, telemetry.metricsText());
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   rmSync(databasePath, { force: true });
   const db = openDrillFile(databasePath);
@@ -72,6 +88,7 @@ function writeArtifacts(
       ) VALUES (?, ?, ?, ?, ?, ?, ?)`
     ).run(scenarioId, adapterName, adapterVersion, timeOrigin, fixtureSha256, virtualElapsedMs, report.state);
     db.prepare("INSERT INTO report (scenario_id, body) VALUES (?, ?)").run(scenarioId, body);
+    persistReport(db, report);
   } finally {
     db.close();
   }

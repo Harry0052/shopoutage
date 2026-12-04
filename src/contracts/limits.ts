@@ -23,34 +23,14 @@ export const CURRENCY = "XTS";
 
 export const ALLOWED_ENDPOINTS = ["fixture://reference", "fixture://odoo"] as const;
 
-export const ALLOWED_DATASTORES = [
-  "fixture:memory",
-  "fixture:sqlite",
-  "fixture:odoo-volume"
-] as const;
+export const ALLOWED_DATASTORES = ["fixture:memory", "fixture:sqlite", "fixture:odoo-volume"] as const;
 
-export const INJECTIONS = [
-  "none",
-  "duplicate-replay",
-  "missing-stock",
-  "never-converges"
-] as const;
+export const INJECTIONS = ["none", "duplicate-replay", "missing-stock", "never-converges"] as const;
 
-export const CONNECTIVITY_EVENTS = [
-  "submit",
-  "disconnect",
-  "reconnect",
-  "restart"
-] as const;
+export const CONNECTIVITY_EVENTS = ["submit", "disconnect", "reconnect", "restart"] as const;
 
 export const ADAPTER_NAMES = ["reference", "odoo"] as const;
 
 export const ORDER_STATUSES = ["committed", "pending", "rejected"] as const;
 
-export const REPORT_STATES = [
-  "pass",
-  "fail",
-  "inconclusive",
-  "incomplete",
-  "unavailable"
-] as const;
+export const REPORT_STATES = ["pass", "fail", "inconclusive", "incomplete", "unavailable"] as const;

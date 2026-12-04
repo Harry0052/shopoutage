@@ -26,16 +26,12 @@ function note(message) {
 }
 
 function compose(args, options = {}) {
-  const result = spawnSync(
-    "docker",
-    ["compose", "-f", composeFile, "-p", "shopoutage-fixture", ...args],
-    {
-      cwd: root,
-      encoding: "utf8",
-      env: { ...process.env, SHOPOUTAGE_FIXTURE_DIR: outDir },
-      timeout: options.timeout ?? 600_000
-    }
-  );
+  const result = spawnSync("docker", ["compose", "-f", composeFile, "-p", "shopoutage-fixture", ...args], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, SHOPOUTAGE_FIXTURE_DIR: outDir },
+    timeout: options.timeout ?? 600_000
+  });
   if (result.stdout) {
     note(result.stdout.trim());
   }
@@ -105,7 +101,23 @@ function shell(scriptPath) {
   const script = readFileSync(scriptPath);
   const result = spawnSync(
     "docker",
-    ["compose", "-f", composeFile, "-p", "shopoutage-fixture", "run", "--rm", "--no-deps", "-T", "odoo", "odoo", "shell", "-d", dbName, "--no-http"],
+    [
+      "compose",
+      "-f",
+      composeFile,
+      "-p",
+      "shopoutage-fixture",
+      "run",
+      "--rm",
+      "--no-deps",
+      "-T",
+      "odoo",
+      "odoo",
+      "shell",
+      "-d",
+      dbName,
+      "--no-http"
+    ],
     {
       cwd: root,
       input: script,
@@ -146,7 +158,10 @@ async function sellWithBrowser(configId) {
     const product = page.getByText("Drill Widget", { exact: false });
     const opened = await Promise.race([
       popup.waitFor({ timeout: 8000 }).then(() => "popup"),
-      product.first().waitFor({ timeout: 8000 }).then(() => "product")
+      product
+        .first()
+        .waitFor({ timeout: 8000 })
+        .then(() => "product")
     ]).catch(() => "neither");
     if (opened === "popup") {
       const cash = page.locator(".opening-cash-section input");
@@ -171,7 +186,10 @@ async function sellWithBrowser(configId) {
     await page.screenshot({ path: resolve(outDir, "pos-after-reconnect.png") });
   } catch (error) {
     await page.screenshot({ path: resolve(outDir, "pos-failure.png") }).catch(() => undefined);
-    const text = await page.locator("body").innerText().catch(() => "");
+    const text = await page
+      .locator("body")
+      .innerText()
+      .catch(() => "");
     writeFileSync(resolve(outDir, "pos-failure.txt"), `url ${page.url()}\n${text.slice(0, 4000)}\n`);
     throw error;
   } finally {
@@ -210,10 +228,22 @@ async function main() {
   note("Starting disposable Postgres for the Odoo fixture.");
   compose(["up", "-d", "db"]);
   note("Installing point_of_sale and stock into a new database. This is the slow step.");
-  compose([
-    "run", "--rm", "--no-deps", "odoo", "odoo", "-d", dbName,
-    "-i", "point_of_sale,stock", "--stop-after-init", "--without-demo=all"
-  ], { timeout: 900_000 });
+  compose(
+    [
+      "run",
+      "--rm",
+      "--no-deps",
+      "odoo",
+      "odoo",
+      "-d",
+      dbName,
+      "-i",
+      "point_of_sale,stock",
+      "--stop-after-init",
+      "--without-demo=all"
+    ],
+    { timeout: 900_000 }
+  );
   note("Seeding S-001 at 10 units and opening the POS session.");
   shell(resolve(root, "deploy/fixture/seed.py"));
   const seed = JSON.parse(readFileSync(resolve(outDir, "seed.json"), "utf8"));
@@ -231,9 +261,7 @@ async function main() {
   await waitFor(`${base}/web/login?db=${dbName}`);
   const version = await jsonRpc("db", "server_version", []);
   note(`Odoo server version ${version}`);
-  const limitations = [
-    `Observed Odoo Community image odoo:18.0-20261112 (${version}). No duplicate was assumed.`
-  ];
+  const limitations = [`Observed Odoo Community image odoo:18.0-20261112 (${version}). No duplicate was assumed.`];
   try {
     await sellWithBrowser(seed.configId);
     limitations.push("Playwright completed a cash sale attempt through the Toxiproxy listener.");
@@ -246,46 +274,69 @@ async function main() {
   const exported = readExport();
   note(`Export ${JSON.stringify(exported)}`);
   const onHand = typeof exported.onHand === "number" ? exported.onHand : null;
-  const stock = onHand === null ? [] : [{
-    sku: "S-001",
-    intentId: "intent-001",
-    openingQty: 10,
-    expectedQty: 8,
-    observedQty: onHand,
-    sourceRowId: "stock-S-001"
-  }];
+  const stock =
+    onHand === null
+      ? []
+      : [
+          {
+            sku: "S-001",
+            intentId: "intent-001",
+            openingQty: 10,
+            expectedQty: 8,
+            observedQty: onHand,
+            sourceRowId: "stock-S-001"
+          }
+        ];
   const orders = exported.orders ?? [];
   const correlated = orders.length > 0 && orders.every((order) => order.intentId === "intent-001");
   const discrepancies = { orders: [], stock: [] };
   const saleFailed = limitations.some((line) => line.startsWith("Browser sale did not finish"));
   if (orders.length > 0 && onHand !== null && onHand < 8) {
     discrepancies.stock.push({
-      intentId: "intent-001", sku: "S-001", sourceRowIds: ["stock-S-001"],
-      kind: "excess-decrement", units: 8 - onHand
+      intentId: "intent-001",
+      sku: "S-001",
+      sourceRowIds: ["stock-S-001"],
+      kind: "excess-decrement",
+      units: 8 - onHand
     });
   } else if (orders.length > 0 && onHand !== null && onHand > 8) {
     discrepancies.stock.push({
-      intentId: "intent-001", sku: "S-001", sourceRowIds: ["stock-S-001"],
-      kind: "missing-decrement", units: onHand - 8
+      intentId: "intent-001",
+      sku: "S-001",
+      sourceRowIds: ["stock-S-001"],
+      kind: "missing-decrement",
+      units: onHand - 8
     });
   }
   if (orders.length === 0) {
-    limitations.push("No committed pos.order was exported. Stock on hand stayed at the seeded quantity. Order multiplicity was not judged. No duplicate was assumed.");
+    limitations.push(
+      "No committed pos.order was exported. Stock on hand stayed at the seeded quantity. Order multiplicity was not judged. No duplicate was assumed."
+    );
   } else if (!correlated) {
     limitations.push("Odoo order ids were not the drill intent id intent-001. Order multiplicity was not judged.");
   } else if (orders.length !== 1) {
     discrepancies.orders.push({
-      intentId: "intent-001", sku: "S-001",
+      intentId: "intent-001",
+      sku: "S-001",
       sourceRowIds: orders.map((order) => order.sourceRowId),
-      kind: "duplicate", expected: 1, observed: orders.length
+      kind: "duplicate",
+      expected: 1,
+      observed: orders.length
     });
   }
   const failed = discrepancies.orders.length + discrepancies.stock.length > 0;
-  const state = saleFailed || orders.length === 0
-    ? (saleFailed ? "incomplete" : "inconclusive")
-    : !correlated
-      ? (failed ? "fail" : "inconclusive")
-      : failed ? "fail" : "pass";
+  const state =
+    saleFailed || orders.length === 0
+      ? saleFailed
+        ? "incomplete"
+        : "inconclusive"
+      : !correlated
+        ? failed
+          ? "fail"
+          : "inconclusive"
+        : failed
+          ? "fail"
+          : "pass";
   const report = writeReport({
     state,
     cutoff: { reached: true, stable: orders.length > 0 && !saleFailed, observationsPreserved: true },
