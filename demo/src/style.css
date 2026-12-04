@@ -446,3 +446,18 @@ table.data tbody tr:hover {
     transition: none !important;
   }
 }
+
+/* Keep long product names in selects inside the viewport on phones. */
+.controls label,
+.controls .field {
+  min-width: 0;
+  max-width: 100%;
+}
+.controls select {
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.controls .seg {
+  flex-wrap: wrap;
+}

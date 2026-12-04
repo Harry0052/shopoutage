@@ -78,6 +78,7 @@ test("core feature works on the real data", async ({ page }) => {
 test("usable at phone width", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
+  await expect(page.locator("#ledger")).toBeVisible(); // measure with the real data rendered
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
