@@ -1,5 +1,26 @@
 # Validation
 
+## Real-data validation (2026-12-04)
+
+The drill engine was run on every eligible real invoice of Online Retail II (see `data-sources.md`) by `node scripts/validate-real.mjs` (CI runs it too; results in `docs/validation-results.json`). The ground truth is independent of the engine: each invoice's total in pence is summed straight from the raw CSV rows, and the seeded fault location is known by construction.
+
+| Check | Result |
+|---|---|
+| Real invoices drilled / intents | 28,292 / 346,103 |
+| Healthy outage (disconnect, reconnect): state `pass` | 28,292 of 28,292 |
+| Healthy: discrepancies reported (false positives) | 0 |
+| Engine order total equals real invoice total (pence) | 28,292 of 28,292 |
+| Restart after acknowledged intent: `pass`, no double count | 28,292 of 28,292 |
+| Seeded duplicate: exactly one order discrepancy at the seeded intent ID and SKU, plus the matching stock excess | 28,292 of 28,292 |
+| Seeded missing stock effect: exactly one stock discrepancy at the seeded SKU with the seeded units, no order discrepancy | 28,292 of 28,292 |
+| Reconnect that never converges: `inconclusive`, orders preserved | 28,292 of 28,292 |
+
+The seeded line is chosen deterministically from the invoice number. These are exact-match checks, so there is no RMSE or tolerance. What this does not show: behaviour of a real POS. Odoo coverage is reported separately in the section below and the reference adapter is a model of a checkout, so these numbers validate the reconciliation logic, not Odoo.
+
+The demo's "Drill all invoices" button repeats the same exact-match check in the browser over the 851 December 2010 invoices.
+
+## Original acceptance record (2026-11-23, hand-authored fixtures)
+
 Recorded 2026-11-23 on Linux x86_64, Node.js v22.23.4, npm 10.9.9. The acceptance checks use the committed synthetic fixtures. They are exact integer comparisons. There is no measured tolerance and no external dataset.
 
 ## Acceptance metric

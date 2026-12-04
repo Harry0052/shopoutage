@@ -1,6 +1,6 @@
 {
   "name": "shopoutage",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rehearse checkout outages in a demo store and reconcile lost or duplicated sales and stock.",
   "license": "MIT",
   "type": "module",

@@ -9,10 +9,8 @@ permissions:
 
 jobs:
   test:
+    name: Lint, test, build, demo, e2e
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: write
     steps:
       - name: Check out the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,19 +18,52 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            demo/package-lock.json
 
       - name: Install
-        run: npm ci
+        run: |
+          npm ci
+          npm --prefix demo ci
 
-      - name: Typecheck and test
-        run: npm test
+      - name: Lint
+        run: npm run lint
+
+      - name: Test with coverage
+        run: |
+          npm run test:coverage
+          pct="$(jq -r .total.lines.pct coverage/coverage-summary.json)"
+          echo "### Coverage: ${pct}% lines" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run the reference demo
         run: node dist/cli.js run fixtures/scenarios/baseline.json --out "${{ runner.temp }}/baseline"
+
+      - name: Fetch the real data (checksum verified) and score the engine against it
+        run: |
+          node scripts/fetch_data.mjs
+          node scripts/validate-real.mjs
+          {
+            echo "### Real-data validation"
+            echo '```json'
+            jq -c .metrics docs/validation-results.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the demo
+        run: |
+          node scripts/build-real-data.mjs
+          npm --prefix demo run build
+
+      - name: Install the browser and run the end-to-end tests on the local build
+        working-directory: demo
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e -- --trace off
 
       - name: Upload the demo report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -40,3 +71,19 @@ jobs:
           name: baseline-report
           path: ${{ runner.temp }}/baseline
           if-no-files-found: error
+
+  docker:
+    name: Docker image builds and runs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker build -t shopoutage:ci .
+      - name: Run the baseline drill in the container
+        run: |
+          mkdir out && chmod 777 out
+          docker run --rm -v "$PWD/out:/out" shopoutage:ci | tee run.txt
+          grep -q "state pass" run.txt

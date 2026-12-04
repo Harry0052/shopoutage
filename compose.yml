@@ -1,0 +1,10 @@
+# Local dev: run the reference drill in a container and write the evidence report to ./out.
+# The optional Odoo fixture lives in deploy/fixture/compose.yml.
+name: shopoutage
+services:
+  drill:
+    build: .
+    read_only: true
+    cap_drop: [ALL]
+    volumes:
+      - ./out:/out

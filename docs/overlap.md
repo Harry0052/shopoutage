@@ -26,7 +26,7 @@ Observed local calculation (Node.js v22.23.4, formula only, no contender code):
 node -e '<hand formula: orders * qty * price; onHand = opening - qty * orders>'
 ```
 
-Result: `stableDiscrepancies: true`, `identicalNonclockLedger: true`, healthy discrepancies `0`, duplicate `excessDecrementUnits: 2` on `S-001`, missing-stock `missingDecrementUnits: 2` with one committed order. Evidence class: **observed run** of the metric, not of any contender. Full JSON is in the P01 command log in `docs/grokbot-progress.md`.
+Result: `stableDiscrepancies: true`, `identicalNonclockLedger: true`, healthy discrepancies `0`, duplicate `excessDecrementUnits: 2` on `S-001`, missing-stock `missingDecrementUnits: 2` with one committed order. Evidence class: **observed run** of the metric, not of any contender. Full JSON is in the P01 command log in `docs/history/grokbot-progress.md`.
 
 No contender could be pointed at this fixture in this session. Docker is not installed (`docker` is absent from `PATH`), so Odoo and Toxiproxy were not started. That is an unresolved live check, recorded per tool below. It does not erase the documentary feature evidence.
 

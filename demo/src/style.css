@@ -41,14 +41,14 @@
   --good-text: #006c10;
   --warning-text: #7a5200;
   --critical-text: #b3261e;
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --radius: 12px;
 }
 
 /* Dark values are declared twice on purpose: OS preference, and the explicit toggle (which wins). */
 @media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme='light'])) {
+  :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
     --link: color-mix(in srgb, var(--accent) 50%, #ffffff);
     --page: #0b0b0b;
@@ -73,7 +73,7 @@
     --critical-text: #f0857f;
   }
 }
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --link: color-mix(in srgb, var(--accent) 50%, #ffffff);
   --page: #0b0b0b;
@@ -251,9 +251,9 @@ main {
   font-size: 0.82rem;
 }
 select,
-input[type='number'],
-input[type='text'],
-input[type='file'],
+input[type="number"],
+input[type="text"],
+input[type="file"],
 button {
   min-height: 38px;
   padding: 0 12px;
@@ -264,7 +264,7 @@ button {
   font: inherit;
   font-size: 0.95rem;
 }
-input[type='range'] {
+input[type="range"] {
   accent-color: var(--accent);
   min-height: 38px;
 }
@@ -434,8 +434,8 @@ table.data tbody tr:hover {
     height: 260px;
   }
   select,
-  input[type='number'],
-  input[type='text'],
+  input[type="number"],
+  input[type="text"],
   button {
     min-height: 44px;
   }

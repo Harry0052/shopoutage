@@ -10,7 +10,7 @@ Current: **P07 PASS**. The owner merges the pull request.
 
 - `docs/overlap.md`
 - `docs/project-contract.md`
-- `docs/grokbot-progress.md`
+- `docs/history/grokbot-progress.md`
 
 **Commands and results:**
 
@@ -54,7 +54,7 @@ Current: **P07 PASS**. The owner merges the pull request.
 - `package.json`, `package-lock.json`, `tsconfig.json`, `vitest.config.ts`, `.gitignore`
 - `src/cli.ts`, `src/index.ts`, `src/contracts/*`, `src/core/expected.ts`, `src/adapters/types.ts`, `src/store/sqlite.ts`
 - `fixtures/scenarios/*`, `fixtures/expected/*`, `fixtures/oracle/*`, `fixtures/manifest.json`
-- `docs/data-contract.md`, `README.md`, `docs/grokbot-progress.md`
+- `docs/data-contract.md`, `README.md`, `docs/history/grokbot-progress.md`
 - `tests/validate.test.ts`, `tests/cli.test.ts`
 
 **Commands and results:**
@@ -181,7 +181,7 @@ Current: **P07 PASS**. The owner merges the pull request.
 
 **Phase and status:** P07 PASS
 
-**Files changed:** `docs/grokbot-progress.md` (this report). The release commit also contains the drill from P03–P06.
+**Files changed:** `docs/history/grokbot-progress.md` (this report). The release commit also contains the drill from P03–P06.
 
 **Commands and results:**
 
